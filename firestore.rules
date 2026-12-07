@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Old WebView app (keep if you still use it)
+    match /listings/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['id','sp','g','price','qty','seller','city','st','ph','addr','note','ts'])
+        && request.resource.data.price is number && request.resource.data.price > 0 && request.resource.data.price < 1000000
+        && request.resource.data.qty is number && request.resource.data.qty > 0
+        && request.resource.data.seller is string && request.resource.data.seller.size() < 81
+        && request.resource.data.ph is string && request.resource.data.ph.size() == 10;
+      allow update, delete: if false;
+    }
+
+    // Native app: login required to post, only the owner can edit or delete
+    match /market/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.price is number && request.resource.data.price > 0 && request.resource.data.price < 1000000
+        && request.resource.data.qty is number && request.resource.data.qty > 0
+        && request.resource.data.seller is string && request.resource.data.seller.size() < 81
+        && request.resource.data.ph is string && request.resource.data.ph.size() == 10;
+      allow update, delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}

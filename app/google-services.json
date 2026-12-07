@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "649686468879",
+    "project_id": "timberconnect-56f21",
+    "storage_bucket": "timberconnect-56f21.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649686468879:android:3cecfe10c4ee217e21567a",
+        "android_client_info": {
+          "package_name": "com.ashwani.timberconnectnative"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqD3By4yvlKZAw4sBW2Pm6trNyFEMVN2Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
